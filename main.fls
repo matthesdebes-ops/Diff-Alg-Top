@@ -338,6 +338,9 @@ INPUT Chapter8\Degree_Modulo_2_of_a_Mapping.aux
 INPUT .\Chapter9\Oriented_Manifolds.aux
 INPUT .\Chapter9\Oriented_Manifolds.aux
 INPUT Chapter9\Oriented_Manifolds.aux
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.aux
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.aux
+INPUT Chapter 10\Vectorfields_and_the_Eulernumber.aux
 OUTPUT main.aux
 INPUT D:\Latex\tex\latex\microtype\mt-cmr.cfg
 INPUT D:\Latex\tex\latex\microtype\mt-cmr.cfg
@@ -526,6 +529,12 @@ INPUT D:\Latex\fonts\tfm\public\mnsymbol\MnSymbolB10.tfm
 INPUT D:\Latex\fonts\tfm\public\mnsymbol\MnSymbolC10.tfm
 INPUT D:\Latex\fonts\tfm\public\mnsymbol\MnSymbolD10.tfm
 INPUT D:\Latex\fonts\tfm\public\mnsymbol\MnSymbolS10.tfm
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.tex
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.tex
+OUTPUT Chapter 10\Vectorfields_and_the_Eulernumber.aux
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.tex
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.tex
+INPUT Chapter 10\Vectorfields_and_the_Eulernumber.tex
 INPUT .\main.ind
 INPUT .\main.ind
 INPUT main.ind
@@ -557,6 +566,9 @@ INPUT Chapter8\Degree_Modulo_2_of_a_Mapping.aux
 INPUT .\Chapter9\Oriented_Manifolds.aux
 INPUT .\Chapter9\Oriented_Manifolds.aux
 INPUT Chapter9\Oriented_Manifolds.aux
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.aux
+INPUT .\Chapter 10\Vectorfields_and_the_Eulernumber.aux
+INPUT Chapter 10\Vectorfields_and_the_Eulernumber.aux
 INPUT .\main.out
 INPUT .\main.out
 INPUT C:\Users\Aldous\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ecbi1200.pk

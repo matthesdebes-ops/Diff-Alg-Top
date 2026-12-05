@@ -1,0 +1,81 @@
+\section{Vectorfields and the Eulernumber}
+\begin{definition}\label{10.1}
+    Let $U\subseteq\mathbb{R}^m$ be an open set and let $v:U\to\mathbb{R}^m$ be a smooth vector field with isolated zeros. \\
+    We define $\tilde{v}:=\frac{v(x)}{\Vert v(x)\Vert}$ for a small sphere around $z\in U$. Then $\tilde{v}$ maps this sphere into the unit sphere $S^{m-1}$.\\
+    Now we define the index of $v$ at $z$ as $ind_z(v):=deg(\tilde{v})$.
+
+\centering
+
+\begin{minipage}{0.24\textwidth}\centering
+  \begin{tikzpicture}[scale=1.4]
+    \vecfield{\x}{\y}
+  \end{tikzpicture}\\[2mm]
+  \textbf{Source}\\
+  $v(x,y)=(x,\,y)$\\
+  $\operatorname{ind}_z v = +1$
+\end{minipage}\hfill
+\begin{minipage}{0.24\textwidth}\centering
+  \begin{tikzpicture}[scale=1.4]
+    \vecfield{-1*\x}{-1*\y}
+  \end{tikzpicture}\\[2mm]
+  \textbf{Sink}\\
+  $v(x,y)=(-x,\,-y)$\\
+  $\operatorname{ind}_z v = +1$
+\end{minipage}\hfill
+\begin{minipage}{0.24\textwidth}\centering
+  \begin{tikzpicture}[scale=1.4]
+    \vecfield{\x}{-1*\y}
+  \end{tikzpicture}\\[2mm]
+  \textbf{Saddle}\\
+  $v(x,y)=(x,\,-y)$\\
+  $\operatorname{ind}_z v = -1$
+\end{minipage}\hfill
+\begin{minipage}{0.24\textwidth}\centering
+  \begin{tikzpicture}[scale=1.4]
+    \vecfield{-1*\y}{\x}
+  \end{tikzpicture}\\[2mm]
+  \textbf{Rotation}\\
+  $v(x,y)=(-y,\,x)$\\
+  $\operatorname{ind}_z v = +1$
+\end{minipage}
+\end{definition}
+\begin{example}\label{10.2}
+    Let $k\geq 0$ then $z^k$ defines a smooth vector field on $\mathbb{R}^2$.\\
+    $ind_0(z^k)=deg(\tilde{z^k})=k$.\\
+    For $\bar{z}^k$ we have $ind_0(\bar{z}^k)=deg(\tilde{\bar{z}^k})=-k$. 
+\end{example}
+\begin{definition}\label{10.3}
+    Let $f:M\to N$ be a smooth map between two oriented manifolds of the same dimension.\\
+    The vector field $v$ on $M$ and $v'$ on $N$ are \textbf{correspond under $f$} if $df_x(v(x))=v'(f(x))$ for all $x\in M$.\\
+    If $f$ is a diffeomorphism, then $v'$ is uniquely determined by $v$ ($v'=df\circ v\circ f^{-1}$).\\ 
+\end{definition}
+\begin{proposition}\label{10.4}
+    Suppose $f:U\to U'$ is a diffeomorphism between two open sets $U,U'\subseteq\mathbb{R}^m$ and let $v'=df\circ v\circ f^{-1}$.\\
+    Then for any isolated zero $z$ of $v$ we have $ind_z(v)=ind_{f(z)}(v')$.
+\end{proposition}
+\begin{lemma}\label{10.5}
+    Any orientation preserving diffeomorphism from $\mathbb{R}^m\to\mathbb{R}^m$ is smoothly isotopic to the identity. 
+\end{lemma}
+\begin{proof}
+    Assume $f(0)=0$. Then $df_0(x)=\lim\limits_{t\to 0}\frac{f(tx)}{t}$.\\
+    We define $F:\mathbb{R}^m\times[0,1]\to\mathbb{R}^m$ by $F(x,t):=\frac{f(tx)}{t}$ for $t>0$ and $F(x,0):=df_0(x)$.\\
+    The following shows that $F$ is smooth.\\
+    Since $f(0)=0$, there exist $g_1,...,g_m$ smooth with $f(x)=x_1g_1(x)+...+x_mg_m(x)$ ($f(x)=f(x)-f(0)=\int_0^1 df_{tx}(x)dt=\int_0^1\sum\limits_{j=1}^m\frac{\partial f}{\partial x_j}(tx)x_jdt=\sum\limits_{j=1}^mx_j\int_0^1\frac{\partial f}{\partial x_j}(tx)dt$ where $g_j=\int_0^1\frac{\partial f}{\partial x_j}(tx)dt$).\\
+    For $t>0$ we have $F(x,t)=\frac{f(tx)}{t}=\sum\limits_{j=1}^mx_jg_j(tx)\stackrel{t\to 0}{\longrightarrow} x_1g_1(0)+...+x_mg_m(0)=df_0(x)$.\\
+    Hence $f$ is isotopic to the linear map $x\to df_0(x)$.\\
+    Any linear map $A:\mathbb{R}^m\to\mathbb{R}^m$ with $\det(A)>0$ is isotopic to the identity because of the following:\\
+    Using the $QR$-decomposition we only have to consider $2$ cases:\\
+    Case 1: $A$ is an upper triangular matrix with positive diagonal entries.\\
+    Define $A_t:=(1-t)A+tI$ which is again an upper triangular matrix with positive diagonal entries. $A_t$ is obviously smoothly isotopic to the identity.\\
+    Case 2: $A\in SO(m)$. Than we can write $A$ in normal form as a block diagonal matrix with $2\times 2$ blocks of the form $\begin{pmatrix}\cos(\theta_i) & -\sin(\theta_i)\\ \sin(\theta_i) & \cos(\theta_i)\end{pmatrix}$ and $1\times 1$ blocks of the form $(1)$.\\
+    We can now define $A_t$ by replacing each block $\begin{pmatrix}\cos(\theta_i) & -\sin(\theta_i)\\ \sin(\theta_i) & \cos(\theta_i)\end{pmatrix}$ with $\begin{pmatrix}\cos((1-t)\theta_i) & -\sin((1-t)\theta_i)\\ \sin((1-t)\theta_i) & \cos((1-t)\theta_i)\end{pmatrix}$ which is smoothly isotopic to the identity.\\
+\end{proof}
+\begin{proof}[Proof of Proposition \ref{10.4}]
+    Let $z=0$ and let $U$ be a convex open set.\\
+    If $f$ is orientation preserving, then $\exists f_t:U\to\mathbb{R}^m$ with $f_0=id_U$, $f_1=f$ and $f_t(0)=0$ for all $t\in[0,1]$.\\
+    Let $v_t:=df_t\circ v\circ f_t^{-1}$ be a vector field on $f_t(U)$.\\
+    All vector fields are defined and non-zero on a small sphere around $0$.\\
+    This implies that $ind_0(v)=ind_0(v_0)=ind_0(v_1)=ind_{f(0)}(v')$.\\
+    
+    If $f$ is orientation reversing, 
+\end{proof}

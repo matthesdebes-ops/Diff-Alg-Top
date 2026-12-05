@@ -75,3 +75,26 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\dcup}{\operatorname{\dot{\cup}}}
 \newcommand{\bbP}{\mathbb{P}}
+\newcommand{\vecfield}[2]{%
+  \foreach \x in {-1,-0.5,0,0.5,1}{
+    \foreach \y in {-1,-0.5,0,0.5,1}{
+      \pgfmathsetmacro{\u}{#1}
+      \pgfmathsetmacro{\w}{#2}
+      \pgfmathsetmacro{\radial}{\x*\u+\y*\w}   % v . (x,y)
+      \pgfmathparse{(abs(\u)+abs(\w))>0.01 ? 1 : 0}
+      \ifnum\pgfmathresult=1
+        \pgfmathsetmacro{\sgn}{abs(\radial)<0.001 ? 0 : (\radial>0 ? 1 : -1)}
+        \ifdim\sgn pt>0pt
+          \def\arrcol{blue!70!black}   % pointing outwards
+        \else\ifdim\sgn pt<0pt
+          \def\arrcol{red!80!black}    % pointing inwards
+        \else
+          \def\arrcol{violet}          % purely tangential (rotating)
+        \fi\fi
+        \draw[-{Stealth[length=1.6mm]}, \arrcol]
+          (\x,\y) -- ++(0.3*\u,0.3*\w);
+      \fi
+    }
+  }
+  \fill (0,0) circle (1.2pt);
+}

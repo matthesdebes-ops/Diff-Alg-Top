@@ -1,10 +1,10 @@
 \section{Oriented Manifolds}
 \begin{definition}\label{9.1}
-    An \textbf{orientation}\index{orientation} on a finite dimensional reel vector space is an equivalenz class of ordered bases:\\
+    An \textbf{orientation}\index{orientation} on a finite dimensional real vector space is an equivalenz class of ordered bases:\\
     $(b_1,...,b_m)$ determines the same orientation as $(b_1',...,b_m')$ iff $b_j'=\sum\limits_i a_{ij}b_i$ det$(a_{ij})>0$ and opposite orientation if det$(a_{ij})<0$.\\
-    This means that every positive dimensional reel vector space has $2$ possible orientations.\\
+    This means that every positive dimensional real vector space has $2$ possible orientations.\\
     The standard orientation on $\mathbb{R}^n$ is $(e_1,...,e_n)$.\\
-    For zero demnsional vector space, orientation is defined as a symbol $+1$ or $-1$.
+    For zero dimensional vector space, orientation is defined as a symbol $+1$ or $-1$.
 \end{definition}
 
 \begin{definition}\label{9.2}
@@ -91,5 +91,54 @@
     First, assume that $y$ is also a regular value for $F$.\\
     Then $F^{-1}(y)$ is a compact $1$-manifold (so a finite union of circles and arcs).\\
     We know $\partial F^{-1}(y)=F^{-1}(y)\cap\partial X=f^{-1}(y)$.\\
-    Let $A\subseteq F^{-1}(y)$ be an arc with $\partial A=\{a,b\}$.
+    Let $A\subseteq F^{-1}(y)$ be an arc with $\partial A=\{a,b\}$.\\
+    The orientation on $A$ is as follows: Let $v_1$ be tangent to $A$, positively oriented means $(v_1,...,v_n)$ positively oriented for $T_xX$ iff $dF_x(v_2),...,dF_x(v_n)$ is positively oriented for $T_{f(x)}N$\\
+    $v_1(x)$ is positively oriented tangent vector to $A$ at $x$. Then $v_1(x)$ smooth, points outwards at one boundary point and inwards on another.\\
+    Therefore sign$(df_a)+$sign$(df_b)=0$. So the sum over all arcs ($\deg(f;y)$) is $0$.\\
+    Now assume $y$ is a regular value for $f$ but not $F$.\\
+    $\deg(f;y)$ is constant on a neighbourhood $U$ of $y$.\\
+    Pick $y'\in U$ such that $y'$ is a regular value of $f$ and $F$ (possible by Sard).\\
+    It follows that $\deg(f;y)=\deg(f;y')=0$.  
 \end{proof}
+\begin{lemma}\label{9.9}
+    Let $F:[0,1]\times M\to N$ be a smooth homotopy between $f,g:M\to N$. Then $\deg(f;y)=\deg(g;y)$ if $y$ is a regular value of $f$ and $g$.
+\end{lemma}
+\begin{proof}
+    $\partial ([0,1]\times M)=(\{0\}\times M)\cup(\{1\}\times M)$.\\
+    $\deg(g;y)-\deg(f;y)=\deg(F|_{\partial ([0,1]\times M)};y)=0$.
+\end{proof}
+\begin{proof}[Theorem \ref{9.6},\ref{9.7}]
+    If $y,z$ are both regular values of $f$, then choose a diffeomorphism $h:N\to N$ with $h(y)=z$ and $h$ isotopic to id. Then $h$ preserves orientation and $f=id\circ f\simeq h\circ f$.\\
+    This implies $\deg(f;y)=\deg(h\circ f;y)=\deg(f;z)$.\\
+    If $f\simeq g$, choose $y$ to be a regular value of $f$ and $g$.\\
+    This implies $\deg f=\deg(f;y)=\deg(g;y)=\deg g$.
+\end{proof}
+\begin{example}\label{9.10}
+    \begin{itemize}
+        \item $f:\mathbb{S}^1\to\mathbb{S}^1$ with $f(z)=z^k$ with $k\in\mathbb{Z}$.\\
+        $\deg f=k$, $k>0$: orientation preserving and $k<0$ orientation reversing ($\frac{1}{z}=\bar z$).
+
+        \item $f:M\to y$ with $y\in \mathbb{N}_0$ the constant map then $\deg f=0$.
+        \item Let $f:M\to N$ be a diffeomorphsim and let $\deg f=\pm 1$ (either orientation preserving or reversing).\\
+        Conclusion: $f:M\to M$ orientation reversing diffeomorphism the $f$ is not smoothly homotopic to id.\\
+
+        Consider $M=\mathbb{S}^n$ and $r_i:\mathbb{S}^n\to\mathbb{S}^n$ with $r_i(x)=(x_1,...,x_{i-1},-x_i,x_{i+1},...,x_{n+1})$ is a reflektion and therefore orientation reversing.\\
+        The antipolar map $f:\mathbb{S}^n\to \mathbb{S}^n$ with $f(x)=-x$ has $\deg f=\deg(r_1\circ r_2\circ...\circ r_{n+1})=(-1)^{n+1}$.\\
+        Thus if $n$ is even, the antipolar map is not smoothly homotopic to id.
+    \end{itemize}
+\end{example}
+\begin{theorem}[Hairy Ball Theorem]\label{9.10}
+    If $n$ is even, then $\mathbb{S}^n$ does not emmit a nonvanishing smooth tangent vector field.\\
+    ($M\subseteq\mathbb{R}^k$, smooth tangent vector field is a smooth map $v:M\to \mathbb{R}^k$ such that $v(x)\in T_xM$ for all $x\in M$.\\
+    For $M=\mathbb{S}^n\subseteq\mathbb{R}^{n+1}$, $v$ is a tangent vector field iff $<v(x),x>=0$)
+\end{theorem}
+\begin{proof}
+    Assume $v(x)\in T_x\mathbb{S}^n\setminus\{0\}\quad \forall x\in \mathbb{S}^n$. We can assume that $\Vert v(x)\Vert= 1$.\\
+    Hence $v:\mathbb{S}^n\to\mathbb{S}^n$. We define a smooth homotopy $F:\mathbb{S}^n\times[0,1]\to\mathbb{S}^n$ as $F(x,t):=x\cos(\pi t)+v(x)\sin(\pi t)$.\\
+    $\Vert F(x)\Vert=\Vert x\Vert ^2 \cos^2(\pi t)+\Vert v(x)\Vert ^2\sin^2(\pi t)+2\cos(\pi t)\sin(\pi t)<x,v(x)>=1$.\\
+    But $F(x,0)=x$ and $F(x,1)=-x$ which is a contradiction to $n$ being even.
+\end{proof}
+\begin{remark}\label{9.11}
+    If $n$ is odd, so $n=2k-1$. $\mathbb{S}^n\subseteq \mathbb{R}^{n+1}=\mathbb{R}^{2k}$.\\
+    Then $v(x)=(x_2,-x_1,x_4,-x_3,...,x_{2k},-x_{2k-1})$ is a nonvanishing smooth vectorfield.
+\end{remark}

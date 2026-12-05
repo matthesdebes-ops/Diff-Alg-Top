@@ -11,3 +11,4 @@
 \contentsline {section}{\numberline {7}Manifolds with boundary}{26}{section.7}%
 \contentsline {section}{\numberline {8}Degree Modulo 2 of a Mapping}{30}{section.8}%
 \contentsline {section}{\numberline {9}Oriented Manifolds}{34}{section.9}%
+\contentsline {section}{\numberline {10}Vectorfields and the Eulernumber}{38}{section.10}%
