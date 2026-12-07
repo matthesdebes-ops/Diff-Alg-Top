@@ -72,10 +72,60 @@
 \end{proof}
 \begin{proof}[Proof of Proposition \ref{10.4}]
     Let $z=0$ and let $U$ be a convex open set.\\
-    If $f$ is orientation preserving, then $\exists f_t:U\to\mathbb{R}^m$ with $f_0=id_U$, $f_1=f$ and $f_t(0)=0$ for all $t\in[0,1]$.\\
+    If $f$ is orientation preserving, then $\exists f_t:U\to\mathbb{R}^m$ with $f_0=id_U$, $f_1=f$ and $f_t(0)=0$ for all $t\in[0,1]$ by Lemma \ref{10.5}.\\
     Let $v_t:=df_t\circ v\circ f_t^{-1}$ be a vector field on $f_t(U)$.\\
     All vector fields are defined and non-zero on a small sphere around $0$.\\
     This implies that $ind_0(v)=ind_0(v_0)=ind_0(v_1)=ind_{f(0)}(v')$.\\
     
-    If $f$ is orientation reversing, 
+    If $f$ is orientation reversing it is sufficient to consider the reflection.\\
+    Then $v'=dr\circ v\circ r^{-1}=r\circ v\circ r^{-1}$. So $\tilde{v}'=\frac{v'}{\Vert v'\Vert}=r\circ\tilde{v}\circ r^{-1}$ on a small sphere.\\
+    It follows that $deg(\tilde{v}')=deg(\tilde{v})$ and hence $ind_{r(0)}(v')=ind_0(v)$.\\ 
 \end{proof}
+\begin{definition}\label{10.6}
+  Let $w$ be a smooth vector field on a smooth manifold $M$ and let $g:U\to M$ be a parameterization of a small neighbourhood $U$ of $z$ in $M$ where $z$ is an isolated zero of $w$.\\
+  Then we define $ind_z(w):=ind_{g^{-1}(z)}((dg)^{-1}\circ w\circ g)$. This is indeed well-defined because of Proposition \ref{10.4}.
+\end{definition}
+\begin{proposition}[Hopf]\label{10.7}
+  Let $X\subseteq \mathbb{R}^m$ be a compact oriented manifold with boundary.
+  If $v:X\to \mathbb{R}^m$ is a smooth vector field with isolated zeros and if $v$ points out of $X$ along $\partial X$, then the index sum $\sum\limits_{z\in X}ind_z(v)$ equals $deg(g)$ where $g:\partial X\to S^{m-1}$ is the Gauss map that assigns to each $x\in \partial X$ the outward unit normal vector at $x$.\\
+  In particular, $\sum\limits_{z\in X}ind_z(v)$ does not depend on $v$.
+\end{proposition}
+\begin{proof}
+  Define a new manifold $X_\epsilon$ by removing $\epsilon$-balls around each zero $z_1,...,z_k$ of $v$.\\
+  Let $\bar{v}:\partial X_\epsilon\to S^{m-1}$ be defined as $\bar{v}(x):=\frac{v(x)}{\Vert v(x)\Vert}$.\\
+  Then $\deg(\bar{v})=0$ (since $\bar{v}$ is smooth on $\bar{X_\epsilon}$) and $\bar{v}|_{\partial X}\simeq g$.\\
+  This implies $\deg(\bar{v}|_{\partial X})=\deg(g)$.\\
+  Now $ind_{z_i}(v)=deg(\bar{v}|_{\partial B_j})$ which implies $0=deg(\bar{v})=deg(\bar{v}|_{\partial X})-\sum\limits_{i=1}^k deg(\bar{v}|_{\partial B_i})=deg(g)-\sum\limits_{i=1}^k ind_{z_i}(v)$.\\
+\end{proof}
+If $U\subseteq\mathbb{R}^m$ is an open set, $T_xU=\mathbb{R}^m$ and $v:U\to\mathbb{R}^m$ is a smooth vector field, then $dv_x:\mathbb{R}^m\to\mathbb{R}^m$ is linear.
+\begin{definition}\label{10.8}
+  $v$ is called \textbf{non-degenerate} at $x$ if $dv_x$ is non-singular.\\
+\end{definition}
+\begin{lemma}\label{10.9}
+  Assume that $v$ is non-degenerate at $x$. Then $ind_x(v)=sign(\det(dv_x))$.
+\end{lemma}
+\begin{proof}
+  Assume $x=0$. $v$ maps some neighbourhood $U_0$ of $0$ diffeomorphically onto some open set in $\mathbb{R}^m$.\\
+  Assume $v$ preserves orientation. Then $v|_{U_0}$ can be deformed smoothly into id without introducing new zeros. It follows that $ind_0(v)=+1$.\\
+  If $v$ reverses orientation, then $v\simeq$reflection and $ind_0(v)=-1$.\\ 
+\end{proof}
+More generally, consider $M\subseteq\mathbb{R}^k$ and a smooth vector field on $M$ called $w$ with $w(z)=0$. $w:M\to\mathbb{R}^k$, $w(x)\in T_xM\subseteq\mathbb{R}^k$ for all $x$.\\
+Then $dw_z:T_zM\to \mathbb{R}^k$ is linear. 
+\begin{lemma}\label{10.10}
+  $dw_z(T_zM)\subseteq T_zM$, hence $dw_z:T_zM\to T_zM$ is linear.\\
+  It follows that if $det(dw_z)\neq 0$, then $z$ is an isolated singularity of $w$ with $ind_z(w)=sign(\det(dw_z))$.
+\end{lemma}
+\begin{proof}
+  We have to show that $dw_z(T_zM)\subseteq T_zM$ (rest follows by \ref{10.9}).\\
+  Let $h:U\to M$ be a parameterization of a neighbourhood of $z$ with standard basis of $\mathbb{R}^m$.\\
+  $t_j:=dh_u(e_j)=\frac{\partial h}{\partial u_j}$ so $t_1,...,t_m$ is a basis for $T_{h(u)}M$.\\
+  $dw_{h(u)}(t_j)=d(w\circ h)_u(e_j)=\frac{\partial (w(h(u)))}{\partial u_j}$.\\
+  Define $v=\sum v_je_j$ which is a vector field on $U$ that corresponds to $w$:\\
+  $v=dh^{-1}\circ w\circ h$ so it follows that $w(h(u))=dh_u(v)=\sum v_jt_j$.\\
+  Hence $\frac{\partial (w(h(u)))}{\partial u_i}=\sum\frac{\partial v_j}{\partial u_i}t_j+\sum v_j\frac{\partial t_j}{\partial u_i}$.\\
+  Setting $u_0:=h^{-1}(z)$ we obtain $dw_z(t_i)=\frac{\partial (w(h(u_0)))}{\partial u_i}=\sum\frac{\partial v_j}{\partial u_i}(u_0)t_j+\sum v_j(u_0)\frac{\partial t_j}{\partial u_i}(u_0)=\sum\frac{\partial v_j}{\partial u_i}(u_0)t_j$.\\
+  This implies $dw_z(T_zM)\subseteq T_zM$ and $det(dw_z)=det(\frac{\partial v_j}{\partial u_i})$.   
+\end{proof}
+Now let $M\subseteq\mathbb{R}^k$ be a compact oriented manifold without boundary.\\
+$N_\epsilon:=\{x\in\mathbb{R}^k:\Vert x-y\Vert<\epsilon$ for some $y\in M\}$ is a closed $\epsilon$-neighbourhood of $M$.\\
+If $\epsilon$ is small enough, then $N_\epsilon$ is a compact oriented manifold with boundary.\\
