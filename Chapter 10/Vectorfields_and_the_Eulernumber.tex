@@ -46,7 +46,7 @@
 \end{example}
 \begin{definition}\label{10.3}
     Let $f:M\to N$ be a smooth map between two oriented manifolds of the same dimension.\\
-    The vector field $v$ on $M$ and $v'$ on $N$ are \textbf{correspond under $f$} if $df_x(v(x))=v'(f(x))$ for all $x\in M$.\\
+    The vector field $v$ on $M$ and $v'$ on $N$ \textbf{correspond under $f$} if $df_x(v(x))=v'(f(x))$ for all $x\in M$.\\
     If $f$ is a diffeomorphism, then $v'$ is uniquely determined by $v$ ($v'=df\circ v\circ f^{-1}$).\\ 
 \end{definition}
 \begin{proposition}\label{10.4}
@@ -82,8 +82,16 @@
     It follows that $deg(\tilde{v}')=deg(\tilde{v})$ and hence $ind_{r(0)}(v')=ind_0(v)$.\\ 
 \end{proof}
 \begin{definition}\label{10.6}
-  Let $w$ be a smooth vector field on a smooth manifold $M$ and let $g:U\to M$ be a parameterization of a small neighbourhood $U$ of $z$ in $M$ where $z$ is an isolated zero of $w$.\\
-  Then we define $ind_z(w):=ind_{g^{-1}(z)}((dg)^{-1}\circ w\circ g)$. This is indeed well-defined because of Proposition \ref{10.4}.
+  Let $w$ be a smooth vector field on a smooth $n$-manifold $M$ without boundary
+and let $z$ be an isolated zero of $w$. Let $g: U \to M$ be a parametrization
+of a neighbourhood of $z$, where $U \subset \mathbb{R}^n$ is open and $z$ is
+the only zero of $w$ in $g(U)$. We define
+\[
+  \operatorname{ind}_z(w) :=
+  \operatorname{ind}_{g^{-1}(z)}\bigl(dg^{-1} \circ w \circ g\bigr),
+\]
+where $(dg^{-1} \circ w \circ g)(x) := (dg_x)^{-1}\bigl(w(g(x))\bigr)$.
+This is well-defined by Proposition~\ref{10.4}.
 \end{definition}
 \begin{proposition}[Hopf]\label{10.7}
   Let $X\subseteq \mathbb{R}^m$ be a compact oriented manifold with boundary.
@@ -127,5 +135,9 @@ Then $dw_z:T_zM\to \mathbb{R}^k$ is linear.
   This implies $dw_z(T_zM)\subseteq T_zM$ and $det(dw_z)=det(\frac{\partial v_j}{\partial u_i})$.   
 \end{proof}
 Now let $M\subseteq\mathbb{R}^k$ be a compact oriented manifold without boundary.\\
-$N_\epsilon:=\{x\in\mathbb{R}^k:\Vert x-y\Vert<\epsilon$ for some $y\in M\}$ is a closed $\epsilon$-neighbourhood of $M$.\\
+$N_\epsilon:=\{x\in\mathbb{R}^k:\Vert x-y\Vert\leq\epsilon$ for some $y\in M\}$ is a closed $\epsilon$-neighbourhood of $M$.\\
 If $\epsilon$ is small enough, then $N_\epsilon$ is a compact oriented manifold with boundary.\\
+\begin{proposition}\label{10.11}
+  Let $v$ be a smooth vector field on $M$ only non degenerate zeros. Then $\sum\limits_{z\in M}ind_z(v)=deg(g)$ where $g:\partial N_\epsilon\to S^{k-1}$ is the Gauss map of $\partial N_\epsilon$.\\
+  In particular, $\sum\limits_{z\in M}ind_z(v)$ does not depend on $v$.
+\end{proposition}
